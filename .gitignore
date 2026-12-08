@@ -1,12 +1,7 @@
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
-.venv/
-dist/
-build/
-uv.lock
+bin/
+pingmy
+*.test
+coverage.out
 
 # Local secrets & Apple account state (never commit)
 secret
