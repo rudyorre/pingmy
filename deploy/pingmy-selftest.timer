@@ -1,0 +1,9 @@
+[Unit]
+Description=Run pingmy weekly end-to-end BLE self-test
+
+[Timer]
+OnCalendar=Sun *-*-* 12:00:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target

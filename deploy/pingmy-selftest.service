@@ -1,0 +1,10 @@
+[Unit]
+Description=pingmy weekly BLE Find My self-test
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/pingmy advertise TEST_PING --secret /etc/pingmy/secret --hci 0 --duration 900
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+NoNewPrivileges=yes
+PrivateTmp=yes

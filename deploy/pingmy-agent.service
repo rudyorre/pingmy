@@ -1,0 +1,20 @@
+[Unit]
+Description=pingmy out-of-band Find My outage canary
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Run on your physical Linux host (needs raw Bluetooth HCI access).
+# Stop bluetoothd first if nothing else uses Bluetooth on the server:
+#   sudo systemctl disable --now bluetooth
+ExecStart=/usr/local/bin/pingmy agent --secret /etc/pingmy/secret --hci 0 --check-tailscale
+Restart=on-failure
+RestartSec=10
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
